@@ -19,7 +19,7 @@ export function Footer() {
       {/* Contenido footer */}
       <div className="w-full h-full lg:h-50 py-10 lg:py-0 lg:px-5 flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap justify-around items-center gap-10 lg:gap-0">
         {/* Logo */}
-        <Link className="w-30 xl:w-40">
+        <Link to="/" className="w-30 xl:w-40">
           <img
             src={logo}
             loading="lazy"
