@@ -1,10 +1,9 @@
 import logo from "@/assets/img/logo-clinica.png";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSquareLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
 import {
   faBriefcase,
-  faArrowUp,
   faClock,
   faPhone,
   faHouse,
@@ -14,12 +13,23 @@ export function Footer() {
   const year = new Date().getFullYear();
   const color = "#007595";
 
+  const { pathname } = useLocation();
+
   return (
     <footer className="w-full h-full lg:h-50 relative bg-cyan-950 text-white text-lg text-center">
       {/* Contenido footer */}
       <div className="w-full h-full lg:h-50 py-10 lg:py-0 lg:px-5 flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap justify-around items-center gap-10 lg:gap-0">
         {/* Logo */}
-        <Link to="/" className="w-30 xl:w-40">
+        <Link
+          to="/"
+          onClick={() => {
+            if (pathname === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="w-30 xl:w-40"
+          aria-label="Ir al inicio"
+        >
           <img
             src={logo}
             loading="lazy"
@@ -105,16 +115,6 @@ export function Footer() {
           </p>
         </div>
       </div>
-
-      {/* Flecha hacia arriba */}
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Volver arriba"
-        className="w-10 h-10 absolute right-5 bottom-20 bg-cyan-700 flex justify-center items-center rounded-sm cursor-pointer transition-all duration-300 ease-in-out shadow-[0_0_10px] shadow-black hover:bg-cyan-600"
-      >
-        <FontAwesomeIcon icon={faArrowUp} />
-      </button>
     </footer>
   );
 }
