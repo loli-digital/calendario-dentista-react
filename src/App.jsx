@@ -57,11 +57,12 @@ function App() {
 
   return (
     <>
-      <ScrollToTop />
       <Navbar />
       <main>
         {/* Botón WhatsApp para pedir cita */}
         <WhatsAppButton />
+        {/* Scroll to top */}
+        <ScrollToTop />
         {/* Rutas */}
         <Routes>
           {/* Home */}
