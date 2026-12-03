@@ -27,7 +27,7 @@ export function Navbar() {
   const closeMenu = () => setIsMenuOpen(false);
 
   const location = useLocation();
-  const isHomePage = location.pathname.startsWith("/");
+  const isPrivacy = location.pathname.startsWith("/privacidad");
   const isMyAccount = location.pathname.startsWith("/auth/login");
   const isCreateAccount = location.pathname.startsWith("/auth/nueva-cuenta");
   const isBookAppointment = location.pathname.startsWith("/reservar-cita");
@@ -104,7 +104,7 @@ export function Navbar() {
       >
         <ul className="w-full h-full lg:h-auto mt-10 lg:mt-0 flex flex-col lg:flex-row justify-center items-center gap-8 text-2xl lg:text-lg">
           {/* Si estoy en Home y NO se ha iniciado sesión, mostrar este menú */}
-          {!isRestrictedView && !user && isHomePage && (
+          {!isRestrictedView && !user && !isPrivacy && (
             <>
               <li>
                 <button
@@ -156,6 +156,17 @@ export function Navbar() {
             </>
           )}
 
+          {/* Menú en pantalla de Política de privacidad */}
+          {isPrivacy && (
+            <>
+              <li className="nav-link">
+                <NavLink to="/auth/login" onClick={closeMenu}>
+                  Mi cuenta
+                </NavLink>
+              </li>
+            </>
+          )}
+
           {/* Menú en pantalla para inicio de sesión o crear cuenta */}
           {isRestrictedView && (
             <>
@@ -177,7 +188,10 @@ export function Navbar() {
                 <li className="text-lg">
                   Hola, {nombreParaMostrar ?? user.email}
                 </li>
-                <li className="hidden lg:block lg:nav-link text-lg" onClick={closeMenu}>
+                <li
+                  className="hidden lg:block lg:nav-link text-lg"
+                  onClick={closeMenu}
+                >
                   <NavLink to="/dashboard/mis-datos">
                     <FontAwesomeIcon icon={faUser} className="mr-2" />
                     Mi panel
