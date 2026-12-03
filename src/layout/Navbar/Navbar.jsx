@@ -27,6 +27,7 @@ export function Navbar() {
   const closeMenu = () => setIsMenuOpen(false);
 
   const location = useLocation();
+  const isHomePage = location.pathname.startsWith("/");
   const isMyAccount = location.pathname.startsWith("/auth/login");
   const isCreateAccount = location.pathname.startsWith("/auth/nueva-cuenta");
   const isBookAppointment = location.pathname.startsWith("/reservar-cita");
@@ -103,7 +104,7 @@ export function Navbar() {
       >
         <ul className="w-full h-full lg:h-auto mt-10 lg:mt-0 flex flex-col lg:flex-row justify-center items-center gap-8 text-2xl lg:text-lg">
           {/* Si estoy en Home y NO se ha iniciado sesión, mostrar este menú */}
-          {!isRestrictedView && !user && (
+          {!isRestrictedView && !user && !isHomePage && (
             <>
               <li>
                 <button
