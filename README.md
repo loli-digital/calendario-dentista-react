@@ -4,7 +4,8 @@ Aplicación web para la gestión de citas de una clínica dental. Incluye autent
 
 ## 🚀 Demo 
 
-[Proyecto Clínica Dental](https://calendario-dentista-react.pages.dev/)
+- Aplicación: [Proyecto Clínica Dental](https://calendario-dentista-react.pages.dev/)
+- Vídeo: https://youtu.be/pjMgQl-LL10
 
 ## 🛠 Tecnologías
 
