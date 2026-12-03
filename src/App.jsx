@@ -11,6 +11,7 @@ import {
   AppointmentSkeleton,
   AuthSkeleton,
   WhatsAppButton,
+  ScrollToTop,
 } from "@/components";
 
 // Home
@@ -56,11 +57,11 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       <Navbar />
       <main>
         {/* Botón WhatsApp para pedir cita */}
         <WhatsAppButton />
-
         {/* Rutas */}
         <Routes>
           {/* Home */}
